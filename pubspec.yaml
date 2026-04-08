@@ -1,0 +1,105 @@
+# ============================================================================
+# QR Scanner & Generator — pubspec.yaml
+# A modern, Material‑3 mobile app for scanning and generating QR codes.
+# Targets Android & iOS · Flutter 3.22+ · Full null-safety
+# ============================================================================
+
+name: qr_scanner_generator
+description: >
+  A sleek QR Code Scanner + Generator app. Scan barcodes with the camera,
+  create beautiful QR codes from text, URLs, Wi‑Fi credentials, and more.
+  Share, copy, or save generated QR images. Includes local scan history
+  and is wired for future AdMob monetisation.
+
+# Private package — never publish to pub.dev
+publish_to: "none"
+
+# Semantic versioning: major.minor.patch+buildNumber
+version: 1.0.0+1
+
+# ---------------------------------------------------------------------------
+# SDK & language constraints
+# ---------------------------------------------------------------------------
+environment:
+  sdk: ^3.11.0          # Dart 3.11+ (ships with Flutter 3.22+)
+
+# ---------------------------------------------------------------------------
+# Dependencies
+# ---------------------------------------------------------------------------
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ── UI / Design ──────────────────────────────────────────────────────────
+  cupertino_icons: ^1.0.8          # iOS‑style icons for Cupertino widgets
+  google_fonts: ^6.2.1             # Material 3 typography (Inter, etc.)
+
+  # ── QR Scanning ─────────────────────────────────────────────────────────
+  # Fast, modern barcode/QR scanner built on ML Kit & AVFoundation.
+  mobile_scanner: ^6.0.2
+
+  # ── QR Generation ────────────────────────────────────────────────────────
+  # Renders beautiful, customisable QR codes as Flutter widgets.
+  pretty_qr_code: ^3.3.0
+
+  # ── Sharing & Export ─────────────────────────────────────────────────────
+  share_plus: ^10.1.4              # Share QR images via the OS share sheet
+  path_provider: ^2.1.5            # Locate temp/app‑documents directories
+  permission_handler: ^11.3.1      # Request storage/camera permissions
+
+  # ── Feedback ─────────────────────────────────────────────────────────────
+  fluttertoast: ^8.2.10            # Cross‑platform toast messages
+
+  # ── Utilities ────────────────────────────────────────────────────────────
+  intl: ^0.20.2                    # Date/number formatting for scan history
+  url_launcher: ^6.3.1             # Open scanned URLs in the browser
+  flutter_riverpod: ^2.6.1         # Lightweight state management
+  shared_preferences: ^2.3.4       # Persist settings / scan history locally
+  image_gallery_saver_plus: ^3.0.5 # Save generated QR images to the gallery
+
+  # ── Ads (prepared — not shown yet) ───────────────────────────────────────
+  # Initialise the SDK on startup so it's ready when you flip the switch.
+  google_mobile_ads: ^5.3.0
+
+# ---------------------------------------------------------------------------
+# Dev / test dependencies
+# ---------------------------------------------------------------------------
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Recommended lint rules for clean, idiomatic Dart/Flutter code.
+  flutter_lints: ^6.0.0
+
+# ---------------------------------------------------------------------------
+# Flutter‑specific configuration
+# ---------------------------------------------------------------------------
+flutter:
+
+  # Enable Material Icons + Material 3 design tokens
+  uses-material-design: true
+
+  # ── Assets ───────────────────────────────────────────────────────────────
+  # Place your assets in the directories below. Create them before running
+  # `flutter pub get` or the build will warn about missing directories.
+  #
+  #   assets/images/   — app logo, onboarding illustrations, etc.
+  #   assets/icons/    — custom SVG/PNG icons if needed
+  #
+  # Uncomment these once you create the directories:
+  # assets:
+  #   - assets/images/
+  #   - assets/icons/
+
+  # ── Custom fonts (optional) ──────────────────────────────────────────────
+  # Uncomment and add font files if you prefer bundled fonts over
+  # google_fonts (which downloads at runtime on first use).
+  #
+  # fonts:
+  #   - family: Inter
+  #     fonts:
+  #       - asset: assets/fonts/Inter-Regular.ttf
+  #       - asset: assets/fonts/Inter-Medium.ttf
+  #         weight: 500
+  #       - asset: assets/fonts/Inter-Bold.ttf
+  #         weight: 700
